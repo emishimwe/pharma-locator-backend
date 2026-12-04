@@ -28,3 +28,7 @@ target/
 ### Visual Studio Code ###
 .vscode/
 
+/.github/
+/.postman/
+*.log
+.DS_Store
