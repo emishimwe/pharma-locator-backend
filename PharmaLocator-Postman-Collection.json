@@ -1,0 +1,144 @@
+﻿{
+    "item":  [
+                 {
+                     "name":  "Dashboard Summary",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/dashboard/summary"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Qualifications",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/qualifications/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Unused Qualifications",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/qualifications/unused"
+                                 }
+                 },
+                 {
+                     "name":  "Save Qualification",
+                     "request":  {
+                                     "url":  "http://localhost:8082/api/qualifications/save",
+                                     "method":  "POST",
+                                     "body":  {
+                                                  "raw":  "{\"name\":\"Hospital Pharmacy\"}",
+                                                  "mode":  "raw"
+                                              },
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ]
+                                 }
+                 },
+                 {
+                     "name":  "Get All Pharmacies",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/pharmacies/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Free Pharmacies",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/pharmacies/free"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Pharmacists",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/pharmacists/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Pharmacists By Qualification",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/pharmacists/by-qualification?name=Clinical"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Customers",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/customers/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Customers By District",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/customers/by-district?district=Kicukiro"
+                                 }
+                 },
+                 {
+                     "name":  "Get Customers Of Pharmacist",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/customers/of-pharmacist/bffcf35b-038a-45a5-af62-e638a1f5f4d2"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Drug Requests",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/drug-requests/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Drug Requests By Status",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/drug-requests/by-status?status=SUBMITTED"
+                                 }
+                 },
+                 {
+                     "name":  "Get Drug Requests Between Dates",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/drug-requests/between?start=2026-10-01\u0026end=2026-11-30"
+                                 }
+                 },
+                 {
+                     "name":  "Get Drug Request Stats By Status",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/drug-requests/stats/by-status"
+                                 }
+                 },
+                 {
+                     "name":  "Get Drug Requests Page",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/drug-requests/page?page=0\u0026size=5"
+                                 }
+                 },
+                 {
+                     "name":  "Get All Sale Lines",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/sale-lines/all"
+                                 }
+                 },
+                 {
+                     "name":  "Get Sale Lines By Customer Code",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "http://localhost:8082/api/sale-lines/customer/PL-00731"
+                                 }
+                 }
+             ],
+    "info":  {
+                 "name":  "PharmaLocator Backend API",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             }
+}

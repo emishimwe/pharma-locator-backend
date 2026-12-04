@@ -109,7 +109,7 @@ public class PharmacistService {
         Pharmacist pharmacist = pharmacistOpt.get();
         Pharmacy pharmacy = pharmacyOpt.get();
 
-        boolean taken = pharmacistRepository.existsByPharmacyId(pharmacy.getId());
+        boolean taken = pharmacistRepository.existsByPharmacy(pharmacy);
         if (taken && (pharmacist.getPharmacy() == null || !pharmacist.getPharmacy().getId().equals(pharmacy.getId()))) {
             return "That pharmacy is taken by another pharmacist";
         }

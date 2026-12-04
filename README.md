@@ -23,21 +23,21 @@
 
 1. Install and start PostgreSQL.
 2. Create a database named `pharma_locator`.
-3. Set the `DB_PASSWORD` environment variable to the password for your PostgreSQL user. The application reads it through `spring.datasource.password=${DB_PASSWORD}`; do not commit your password to the repository.
+3. Set the `DB_PASSWORD` environment variable to the password for your PostgreSQL user (the application reads `spring.datasource.password=${DB_PASSWORD:postgres}`; do not commit your database password to the repository).
 
 ## How to Run
 
 Install Java 17, then run the Spring Boot application from the project root:
 
 ```bash
-
+export DB_PASSWORD="your_password"
 ./mvnw spring-boot:run
 ```
 
 On Windows PowerShell, set the variable and run:
 
 ```powershell
-
+$env:DB_PASSWORD="your_password"
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -106,5 +106,3 @@ Import `pharma-locator-midterm.postman_collection.json` into Postman.
 
 ### Dashboard
 - GET /api/dashboard/summary
-
-# pharma-locator-backend

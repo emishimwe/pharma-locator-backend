@@ -64,6 +64,10 @@ public class CustomerController {
 
     @GetMapping("/of-pharmacist/{pharmacistId}")
     public ResponseEntity<?> getCustomersByPharmacist(@PathVariable UUID pharmacistId) {
-        return service.findCustomersByPharmacistId(pharmacistId);
+        Optional<List<Customer>> customers = service.findCustomersByPharmacistId(pharmacistId);
+        if (customers.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The pharmacist with that id does not exist");
+        }
+        return ResponseEntity.ok(customers.get());
     }
 }

@@ -3,8 +3,6 @@ package com.auca.pharmalocator.service;
 import com.auca.pharmalocator.model.Customer;
 import com.auca.pharmalocator.repository.CustomerRepository;
 import com.auca.pharmalocator.repository.PharmacistRepository;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -62,11 +60,10 @@ public class CustomerService {
         return repository.findByDistrictIgnoreCaseOrderByLastNameAsc(district);
     }
 
-    public ResponseEntity<?> findCustomersByPharmacistId(UUID pharmacistId) {
+    public Optional<List<Customer>> findCustomersByPharmacistId(UUID pharmacistId) {
         if (!pharmacistRepository.existsById(pharmacistId)) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("The pharmacist with that id does not exist");
+            return Optional.empty();
         }
-        List<Customer> customers = repository.findCustomersByPharmacistId(pharmacistId);
-        return ResponseEntity.ok(customers);
+        return Optional.of(repository.findCustomersByPharmacistId(pharmacistId));
     }
 }
